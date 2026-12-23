@@ -14,7 +14,7 @@ h1{font-size:clamp(38px,4.5vw,64px)}h2{font-size:clamp(30px,3.3vw,46px)}h3{font-
 /* header and menu */
 header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
 .top{display:flex;align-items:center;gap:32px;max-width:1320px;margin:auto;padding:0 max(20px,4vw);height:72px}
-.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;margin-right:auto}.logo b{font-size:28px;font-weight:850;font-stretch:110%;letter-spacing:.01em}.logo span{font-size:14px;color:var(--soft)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}.logo b{font-size:28px;font-weight:850;font-stretch:110%;letter-spacing:.01em}.logo span{font-size:14px;padding-top:6px;color:var(--soft)}
 nav{display:flex;align-items:center;gap:6px}nav>a,.drop>button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;background:none;color:var(--ink);font:600 16px Archivo,"Segoe UI",Arial,sans-serif;text-decoration:none;border-radius:6px;cursor:pointer}
 nav>a:hover,.drop>button:hover,.drop.on>button{background:var(--shallow)}nav>a.btn{color:#fff;margin-left:8px;padding:0 20px;background:var(--mag)}nav>a.btn:hover{background:#86165a}
 .drop{position:relative}.drop>button::after{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}.drop.on>button::after{transform:translateY(2px) rotate(225deg)}

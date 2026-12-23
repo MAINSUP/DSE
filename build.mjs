@@ -7,7 +7,7 @@ const groups = [...new Set(P.map(p => p.group))], year = new Date().getFullYear(
 
 export const header = `<header>
 <div class="top">
-  <a class="logo" href="/" aria-label="DSE, home page"><b>DSE</b><span>Data Science Enterprise</span></a>
+  <a class="logo" href="/" aria-label="DSE, home page"><img src="/assets/icons/dse.svg" width="34" height="36" alt=""><b>DSE</b><span>Data Science Enterprise</span></a>
   <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i></button>
   <nav aria-label="Main">
     <div class="drop"><button type="button" aria-expanded="false" aria-controls="pm">Our products</button>
@@ -55,5 +55,5 @@ ${P.map(p => `<a class="pin${p.water === 'land' ? ' dry' : ''}" href="#${p.id}" 
 const version = Date.now().toString(36), fill = (t, v) => t.replace(/\{\{(\w+)\}\}/g, (_, k) => v[k]);
 const vars = { header, footer, products, chart, version, names: esc(P.map(p => p.name).join(', ')) };
 write('index.html', fill(read('src/index.template.html', 'utf8'), vars));
-for (const f of dir('src').filter(f => f.endsWith('.page.html'))) write(f.replace('.page.html', '/index.html'), fill(read('src/' + f, 'utf8'), vars));   // e.g. src/asps.page.html -> asps/index.html
+for (const f of dir('src').filter(f => f.endsWith('.page.html'))) write(f.replace('.page.html', '/index.html'), fill(read('src/' + f, 'utf8'), vars));   // src/name.page.html -> name/index.html
 console.log('index.html built with', P.map(p => p.name).join(', '));
