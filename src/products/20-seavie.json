@@ -1,0 +1,5 @@
+{ "id": "seavie", "name": "SeaVie", "group": "Maritime", "menu": "Seafarer's Document Wallet", "status": "Live", "water": "shallow", "mark": [640, 330],
+  "title": "Every certificate in one pocket",
+  "text": "SeaVie, the Seafarer's Document Wallet, scans certificates, tracks their expiry dates and builds a CV from them.",
+  "points": ["Clean scans from a phone photo", "Reminders before a document expires", "Share documents or a CV by link or QR code"],
+  "links": [["App Store", "https://apps.apple.com/ua/app/seavie/id6780505109"], ["Google Play", "https://play.google.com/store/apps/details?id=com.dse.seavie"], ["About SeaVie", "https://seavie.dse.codes"]] }

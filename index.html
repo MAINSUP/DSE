@@ -1,187 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>DSE — Data Science Enterprise</title>
-  <meta name="description" content="AI-powered tools for maritime professionals and renewable energy. MIA — Marine Inspection Assistant. YeSolar — Solar System Calculator.">
-<!-- Favicon -->
-    <link rel="icon" href="https://dse.codes/favicon.png" type="image/png">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0f1e; color: #e2e8f0; line-height: 1.7; }
-
-    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .nav-logo { font-size: 24px; font-weight: 800; color: #38bdf8; letter-spacing: 3px; }
-    .nav-sub { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 2px; display: block; }
-    .nav-links a { color: #38bdf8; text-decoration: none; font-size: 15px; font-weight: 600; margin-left: 24px; }
-    .nav-links a:hover { text-decoration: underline; }
-
-    .hero { text-align: center; padding: 100px 24px 80px; }
-    .hero h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 800; margin-bottom: 20px; }
-    .hero h1 span { background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { font-size: 18px; color: rgba(255,255,255,0.5); max-width: 560px; margin: 0 auto 16px; }
-    .hero-sub { font-size: 14px; color: rgba(255,255,255,0.3); }
-
-    .product-section { max-width: 900px; margin: 60px auto 0; padding: 0 24px; }
-    .section-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
-    .section-heading h2 { font-size: 20px; font-weight: 800; letter-spacing: 1px; color: rgba(255,255,255,0.85); text-transform: uppercase; }
-    .section-heading .section-line { flex: 1; height: 1px; background: rgba(255,255,255,0.08); }
-
-    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin: 0 auto; }
-
-    .play-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 14px; background: rgba(74,222,128,0.15); color: #4ade80; border: 1px solid rgba(74,222,128,0.35); text-decoration: none; margin-top: 10px; }
-    .play-btn:hover { background: rgba(74,222,128,0.25); }
-
-    .product-card { border-radius: 24px; padding: 40px; text-decoration: none; color: inherit; display: block; transition: transform 0.2s, box-shadow 0.2s; }
-    .product-card:hover { transform: translateY(-4px); }
-
-    .card-mia { background: linear-gradient(135deg, #0f2a4a, #1a3a5c); border: 1px solid rgba(56,189,248,0.2); }
-    .card-mia:hover { box-shadow: 0 20px 60px rgba(56,189,248,0.15); }
-
-    .card-solar { background: linear-gradient(135deg, #2a1f0a, #3d2e0f); border: 1px solid rgba(251,191,36,0.2); }
-    .card-solar:hover { box-shadow: 0 20px 60px rgba(251,191,36,0.15); }
-
-    .product-icon { font-size: 48px; margin-bottom: 20px; }
-    .product-name { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
-    .card-mia .product-name { color: #38bdf8; }
-    .card-solar .product-name { color: #fbbf24; }
-    .product-tagline { font-size: 15px; color: rgba(255,255,255,0.6); margin-bottom: 24px; }
-    .product-features { list-style: none; margin-bottom: 32px; }
-    .product-features li { padding: 6px 0; font-size: 14px; color: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(255,255,255,0.05); }
-    .product-features li:last-child { border-bottom: none; }
-    .card-mia .product-features li::before { content: "⚓ "; }
-    .card-solar .product-features li::before { content: "☀️ "; }
-
-    .product-btn { display: inline-block; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 14px; }
-    .card-mia .product-btn { background: rgba(56,189,248,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); }
-    .card-solar .product-btn { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
-
-    .status-badge { display: inline-block; padding: 3px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; margin-left: 8px; vertical-align: middle; }
-    .status-live { background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
-    .status-soon { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
-
-    .about { max-width: 700px; margin: 0 auto; padding: 60px 24px 80px; text-align: center; }
-    .about h2 { font-size: 28px; font-weight: 800; margin-bottom: 16px; }
-    .about p { font-size: 16px; color: rgba(255,255,255,0.5); margin-bottom: 12px; }
-
-    footer { padding: 32px 24px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); }
-    footer a { color: rgba(255,255,255,0.4); text-decoration: none; margin: 0 12px; font-size: 13px; }
-    footer p { color: rgba(255,255,255,0.25); font-size: 12px; margin-top: 12px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSE | Software for ships and industry</title>
+<meta name="description" content="Data Science Enterprise makes mobile and web software for maritime and industrial work. Products: MIA, SeaVie, APEX Marine, YeSolar.">
+<link rel="canonical" href="https://dse.codes/">
+<meta property="og:title" content="DSE | Software for ships and industry">
+<meta property="og:description" content="Mobile and web software for maritime and industrial work, made by people who have worked at sea.">
+<meta property="og:url" content="https://dse.codes/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=my06v503">
 </head>
 <body>
-
-<nav>
-  <div>
-    <div class="nav-logo">DSE</div>
-    <span class="nav-sub">DATA SCIENCE ENTERPRISE</span>
-  </div>
-  <div class="nav-links">
-    <a href="mailto:info@dse.codes">Contact</a>
-  </div>
-</nav>
-
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="top">
+  <a class="logo" href="/" aria-label="DSE, home page"><b>DSE</b><span>Data Science Enterprise</span></a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i></button>
+  <nav aria-label="Main">
+    <div class="drop"><button type="button" aria-expanded="false" aria-controls="pm">Our products</button>
+      <div class="menu" id="pm"><h4>Maritime</h4><a href="/#mia"><img src="/assets/icons/mia.png" alt="" width="44" height="44"><b>MIA<i>Live</i></b><small>Marine Inspection Assistant</small></a><a href="/#seavie"><img src="/assets/icons/seavie.png" alt="" width="44" height="44"><b>SeaVie<i>Live</i></b><small>Seafarer's Document Wallet</small></a><a href="/#apex"><img src="/assets/icons/apex.png" alt="" width="44" height="44"><b>APEX Marine<i>Demo available</i></b><small>Diesel engine fault diagnostics</small></a><h4>Renewable energy</h4><a href="/#yesolar"><img src="/assets/icons/yesolar.png" alt="" width="44" height="44"><b>YeSolar<i>Early access</i></b><small>Solar system calculator</small></a></div></div>
+    <a href="/#services">Services</a>
+    <a href="/#about">About</a>
+    <a class="btn" href="/#contact">Contact</a>
+  </nav>
+</div>
+</header>
+<main id="main">
 <div class="hero">
-  <h1>Building <span>AI tools</span><br>for real industries</h1>
-  <p>We create practical AI-powered applications for maritime professionals and renewable energy.</p>
-  <p class="hero-sub">Based in Ukraine · Serving professionals worldwide</p>
-</div>
-
-<div class="product-section">
-  <div class="section-heading">
-    <h2>Maritime Industry</h2>
-    <div class="section-line"></div>
+  <div class="pitch">
+    <h1>Software made by people who have stood the watch</h1>
+    <p>Data Science Enterprise builds mobile and web applications for ships and industry. They read documents, check engines and prepare crews for inspections.</p>
+    <p class="act"><a class="btn" href="#products">See our products</a> <a class="btn line" href="#contact">Talk to us</a></p>
   </div>
-  <div class="products">
-
-    <!-- MIA -->
-    <div class="product-card card-mia">
-      <a href="https://mia.dse.codes" style="text-decoration:none; color:inherit; display:block;">
-        <div class="product-icon">⚓</div>
-        <div class="product-name">MIA <span class="status-badge status-live">LIVE</span></div>
-        <div class="product-tagline">Marine Inspection Assistant</div>
-        <ul class="product-features">
-          <li>PSC, SIRE 2.0, CDI, ISM, USCG, ISPS</li>
-          <li>AI answers with regulation references</li>
-          <li>Voice input & Photo OCR</li>
-          <li>Mock interview practice</li>
-          <li>PDF document analysis</li>
-          <li>Fleet SMS integration</li>
-          <li>VR inspection (Soon)</li>
-        </ul>
-        <span class="product-btn">Learn more →</span>
-      </a>
-     
+  <div class="sea"><svg viewBox="0 0 800 680" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Nautical chart with our products as marks">
+<rect width="800" height="680" fill="#f4e0a3"/><path d="M192.2,-20.0C193.9,-15.3,200.8,-1.3,202.7,8.0C204.6,17.3,204.2,26.7,203.4,36.0C202.6,45.3,199.9,54.7,197.9,64.0C195.8,73.3,192.8,82.7,191.0,92.0C189.3,101.3,187.6,110.7,187.3,120.0C186.9,129.3,187.5,138.7,188.9,148.0C190.3,157.3,193.0,166.7,195.4,176.0C197.9,185.3,201.4,194.7,203.7,204.0C206.0,213.3,208.6,222.7,209.2,232.0C209.9,241.3,209.8,250.7,207.7,260.0C205.6,269.3,201.9,278.7,196.8,288.0C191.8,297.3,184.7,306.7,177.4,316.0C170.1,325.3,161.0,334.7,152.9,344.0C144.9,353.3,136.0,362.7,129.1,372.0C122.3,381.3,115.8,390.7,111.8,400.0C107.8,409.3,105.4,418.7,105.3,428.0C105.1,437.3,107.3,446.7,110.8,456.0C114.4,465.3,120.4,474.7,126.6,484.0C132.9,493.3,141.0,502.7,148.3,512.0C155.6,521.3,163.7,530.7,170.3,540.0C177.0,549.3,183.3,558.7,188.2,568.0C193.0,577.3,196.7,586.7,199.5,596.0C202.3,605.3,203.6,614.7,204.9,624.0C206.3,633.3,206.4,642.7,207.6,652.0C208.8,661.3,211.2,675.3,212.0,680.0L800 700L800 -20Z" fill="#b5d8ea"/><path d="M284.7,-20.0C285.4,-15.3,288.9,-1.3,288.8,8.0C288.7,17.3,286.3,26.7,283.9,36.0C281.4,45.3,277.4,54.7,274.2,64.0C270.9,73.3,267.0,82.7,264.3,92.0C261.7,101.3,259.3,110.7,258.2,120.0C257.1,129.3,257.0,138.7,257.6,148.0C258.2,157.3,260.1,166.7,261.9,176.0C263.7,185.3,266.4,194.7,268.3,204.0C270.1,213.3,272.3,222.7,273.0,232.0C273.7,241.3,273.9,250.7,272.6,260.0C271.2,269.3,268.7,278.7,265.0,288.0C261.3,297.3,256.0,306.7,250.5,316.0C244.9,325.3,237.9,334.7,231.6,344.0C225.3,353.3,218.2,362.7,212.5,372.0C206.9,381.3,201.3,390.7,197.7,400.0C194.0,409.3,191.4,418.7,190.6,428.0C189.7,437.3,190.6,446.7,192.7,456.0C194.8,465.3,198.8,474.7,203.1,484.0C207.5,493.3,213.4,502.7,218.9,512.0C224.4,521.3,230.7,530.7,236.1,540.0C241.4,549.3,246.7,558.7,250.8,568.0C255.0,577.3,258.4,586.7,261.0,596.0C263.5,605.3,265.0,614.7,266.4,624.0C267.7,633.3,268.1,642.7,269.1,652.0C270.2,661.3,272.1,675.3,272.7,680.0L800 700L800 -20Z" fill="#cfe6f2"/><path d="M372.2,-20.0C370.6,-15.3,366.6,-1.3,363.0,8.0C359.4,17.3,354.4,26.7,350.4,36.0C346.5,45.3,342.1,54.7,339.3,64.0C336.5,73.3,334.2,82.7,333.6,92.0C333.0,101.3,333.7,110.7,335.6,120.0C337.5,129.3,341.1,138.7,345.2,148.0C349.2,157.3,354.8,166.7,359.8,176.0C364.8,185.3,370.8,194.7,375.3,204.0C379.8,213.3,384.3,222.7,386.8,232.0C389.4,241.3,390.9,250.7,390.4,260.0C389.9,269.3,387.7,278.7,383.8,288.0C379.9,297.3,373.8,306.7,367.0,316.0C360.2,325.3,351.4,334.7,342.8,344.0C334.2,353.3,324.3,362.7,315.6,372.0C306.9,381.3,297.7,390.7,290.5,400.0C283.3,409.3,276.8,418.7,272.4,428.0C268.0,437.3,265.2,446.7,264.3,456.0C263.5,465.3,264.6,474.7,267.2,484.0C269.8,493.3,274.6,502.7,279.9,512.0C285.3,521.3,292.4,530.7,299.3,540.0C306.2,549.3,314.3,558.7,321.5,568.0C328.8,577.3,336.4,586.7,343.0,596.0C349.7,605.3,355.9,614.7,361.3,624.0C366.7,633.3,371.3,642.7,375.5,652.0C379.7,661.3,384.5,675.3,386.3,680.0L800 700L800 -20Z" fill="#e9f4f9"/><path d="M463.0,-20.0C463.1,-15.3,462.7,-1.3,463.2,8.0C463.6,17.3,464.2,26.7,465.7,36.0C467.2,45.3,469.4,54.7,472.3,64.0C475.3,73.3,479.2,82.7,483.4,92.0C487.7,101.3,493.0,110.7,497.9,120.0C502.9,129.3,508.6,138.7,513.3,148.0C517.9,157.3,522.8,166.7,525.9,176.0C529.1,185.3,531.7,194.7,532.3,204.0C532.9,213.3,532.2,222.7,529.5,232.0C526.8,241.3,522.3,250.7,516.2,260.0C510.1,269.3,501.9,278.7,493.0,288.0C484.0,297.3,473.2,306.7,462.7,316.0C452.2,325.3,440.3,334.7,429.8,344.0C419.3,353.3,408.5,362.7,399.8,372.0C391.1,381.3,383.1,390.7,377.7,400.0C372.3,409.3,368.5,418.7,367.4,428.0C366.2,437.3,367.5,446.7,370.7,456.0C374.0,465.3,379.9,474.7,387.0,484.0C394.0,493.3,403.5,502.7,413.1,512.0C422.6,521.3,434.0,530.7,444.3,540.0C454.7,549.3,465.8,558.7,475.3,568.0C484.7,577.3,493.9,586.7,501.0,596.0C508.1,605.3,513.9,614.7,517.9,624.0C521.9,633.3,524.1,642.7,524.9,652.0C525.7,661.3,523.2,675.3,522.9,680.0L800 700L800 -20Z" fill="#fff"/>
+<g fill="none" stroke="#5b9dbd" stroke-width="1.3"><path d="M284.7,-20.0C285.4,-15.3,288.9,-1.3,288.8,8.0C288.7,17.3,286.3,26.7,283.9,36.0C281.4,45.3,277.4,54.7,274.2,64.0C270.9,73.3,267.0,82.7,264.3,92.0C261.7,101.3,259.3,110.7,258.2,120.0C257.1,129.3,257.0,138.7,257.6,148.0C258.2,157.3,260.1,166.7,261.9,176.0C263.7,185.3,266.4,194.7,268.3,204.0C270.1,213.3,272.3,222.7,273.0,232.0C273.7,241.3,273.9,250.7,272.6,260.0C271.2,269.3,268.7,278.7,265.0,288.0C261.3,297.3,256.0,306.7,250.5,316.0C244.9,325.3,237.9,334.7,231.6,344.0C225.3,353.3,218.2,362.7,212.5,372.0C206.9,381.3,201.3,390.7,197.7,400.0C194.0,409.3,191.4,418.7,190.6,428.0C189.7,437.3,190.6,446.7,192.7,456.0C194.8,465.3,198.8,474.7,203.1,484.0C207.5,493.3,213.4,502.7,218.9,512.0C224.4,521.3,230.7,530.7,236.1,540.0C241.4,549.3,246.7,558.7,250.8,568.0C255.0,577.3,258.4,586.7,261.0,596.0C263.5,605.3,265.0,614.7,266.4,624.0C267.7,633.3,268.1,642.7,269.1,652.0C270.2,661.3,272.1,675.3,272.7,680.0"/><path d="M372.2,-20.0C370.6,-15.3,366.6,-1.3,363.0,8.0C359.4,17.3,354.4,26.7,350.4,36.0C346.5,45.3,342.1,54.7,339.3,64.0C336.5,73.3,334.2,82.7,333.6,92.0C333.0,101.3,333.7,110.7,335.6,120.0C337.5,129.3,341.1,138.7,345.2,148.0C349.2,157.3,354.8,166.7,359.8,176.0C364.8,185.3,370.8,194.7,375.3,204.0C379.8,213.3,384.3,222.7,386.8,232.0C389.4,241.3,390.9,250.7,390.4,260.0C389.9,269.3,387.7,278.7,383.8,288.0C379.9,297.3,373.8,306.7,367.0,316.0C360.2,325.3,351.4,334.7,342.8,344.0C334.2,353.3,324.3,362.7,315.6,372.0C306.9,381.3,297.7,390.7,290.5,400.0C283.3,409.3,276.8,418.7,272.4,428.0C268.0,437.3,265.2,446.7,264.3,456.0C263.5,465.3,264.6,474.7,267.2,484.0C269.8,493.3,274.6,502.7,279.9,512.0C285.3,521.3,292.4,530.7,299.3,540.0C306.2,549.3,314.3,558.7,321.5,568.0C328.8,577.3,336.4,586.7,343.0,596.0C349.7,605.3,355.9,614.7,361.3,624.0C366.7,633.3,371.3,642.7,375.5,652.0C379.7,661.3,384.5,675.3,386.3,680.0"/><path d="M463.0,-20.0C463.1,-15.3,462.7,-1.3,463.2,8.0C463.6,17.3,464.2,26.7,465.7,36.0C467.2,45.3,469.4,54.7,472.3,64.0C475.3,73.3,479.2,82.7,483.4,92.0C487.7,101.3,493.0,110.7,497.9,120.0C502.9,129.3,508.6,138.7,513.3,148.0C517.9,157.3,522.8,166.7,525.9,176.0C529.1,185.3,531.7,194.7,532.3,204.0C532.9,213.3,532.2,222.7,529.5,232.0C526.8,241.3,522.3,250.7,516.2,260.0C510.1,269.3,501.9,278.7,493.0,288.0C484.0,297.3,473.2,306.7,462.7,316.0C452.2,325.3,440.3,334.7,429.8,344.0C419.3,353.3,408.5,362.7,399.8,372.0C391.1,381.3,383.1,390.7,377.7,400.0C372.3,409.3,368.5,418.7,367.4,428.0C366.2,437.3,367.5,446.7,370.7,456.0C374.0,465.3,379.9,474.7,387.0,484.0C394.0,493.3,403.5,502.7,413.1,512.0C422.6,521.3,434.0,530.7,444.3,540.0C454.7,549.3,465.8,558.7,475.3,568.0C484.7,577.3,493.9,586.7,501.0,596.0C508.1,605.3,513.9,614.7,517.9,624.0C521.9,633.3,524.1,642.7,524.9,652.0C525.7,661.3,523.2,675.3,522.9,680.0"/></g><path d="M192.2,-20.0C193.9,-15.3,200.8,-1.3,202.7,8.0C204.6,17.3,204.2,26.7,203.4,36.0C202.6,45.3,199.9,54.7,197.9,64.0C195.8,73.3,192.8,82.7,191.0,92.0C189.3,101.3,187.6,110.7,187.3,120.0C186.9,129.3,187.5,138.7,188.9,148.0C190.3,157.3,193.0,166.7,195.4,176.0C197.9,185.3,201.4,194.7,203.7,204.0C206.0,213.3,208.6,222.7,209.2,232.0C209.9,241.3,209.8,250.7,207.7,260.0C205.6,269.3,201.9,278.7,196.8,288.0C191.8,297.3,184.7,306.7,177.4,316.0C170.1,325.3,161.0,334.7,152.9,344.0C144.9,353.3,136.0,362.7,129.1,372.0C122.3,381.3,115.8,390.7,111.8,400.0C107.8,409.3,105.4,418.7,105.3,428.0C105.1,437.3,107.3,446.7,110.8,456.0C114.4,465.3,120.4,474.7,126.6,484.0C132.9,493.3,141.0,502.7,148.3,512.0C155.6,521.3,163.7,530.7,170.3,540.0C177.0,549.3,183.3,558.7,188.2,568.0C193.0,577.3,196.7,586.7,199.5,596.0C202.3,605.3,203.6,614.7,204.9,624.0C206.3,633.3,206.4,642.7,207.6,652.0C208.8,661.3,211.2,675.3,212.0,680.0" fill="none" stroke="#0d2a3a" stroke-width="2.4"/>
+<g font-size="14" font-style="italic" fill="#46697c" aria-hidden="true"><text x="262" y="23">10<tspan font-size="9" dy="4">7</tspan></text><text x="323" y="34">14</text><text x="383" y="29">18</text><text x="448" y="25">24</text><text x="503" y="42">29</text><text x="546" y="27">34</text><text x="270" y="85">8<tspan font-size="9" dy="4">1</tspan></text><text x="323" y="89">15</text><text x="372" y="83">21</text><text x="437" y="90">22</text><text x="507" y="87">33</text><text x="552" y="72">36</text><text x="282" y="134">11<tspan font-size="9" dy="4">2</tspan></text><text x="337" y="114">18</text><text x="398" y="127">23</text><text x="442" y="134">25</text><text x="513" y="138">31</text><text x="267" y="163">9<tspan font-size="9" dy="4">7</tspan></text><text x="316" y="174">15</text><text x="397" y="162">24</text><text x="258" y="229">9<tspan font-size="9" dy="4">1</tspan></text><text x="320" y="226">13</text><text x="395" y="218">20</text><text x="277" y="260">10<tspan font-size="9" dy="4">5</tspan></text><text x="341" y="264">17</text><text x="374" y="268">18</text><text x="434" y="258">23</text><text x="504" y="263">28</text><text x="558" y="264">32</text><text x="620" y="272">39</text><text x="676" y="257">45</text><text x="728" y="255">49</text><text x="268" y="320">11<tspan font-size="9" dy="4">4</tspan></text><text x="316" y="318">18</text><text x="391" y="304">20</text><text x="434" y="305">27</text><text x="506" y="311">31</text><text x="558" y="309">37</text><text x="213" y="344">10<tspan font-size="9" dy="4">8</tspan></text><text x="282" y="366">15</text><text x="316" y="353">18</text><text x="399" y="362">26</text><text x="433" y="358">29</text><text x="515" y="352">33</text><text x="557" y="367">42</text><text x="200" y="412">13</text><text x="257" y="403">16</text><text x="330" y="410">21</text><text x="386" y="411">29</text><text x="450" y="394">31</text><text x="507" y="409">36</text><text x="565" y="410">42</text><text x="611" y="402">45</text><text x="661" y="403">52</text><text x="747" y="403">60</text><text x="221" y="445">16</text><text x="267" y="452">18</text><text x="336" y="439">25</text><text x="370" y="444">29</text><text x="448" y="458">34</text><text x="485" y="436">36</text><text x="723" y="455">54</text><text x="265" y="504">14</text><text x="321" y="503">18</text><text x="383" y="492">24</text><text x="741" y="498">53</text><text x="271" y="551">10<tspan font-size="9" dy="4">0</tspan></text><text x="333" y="549">19</text><text x="386" y="531">22</text><text x="456" y="544">29</text><text x="505" y="535">32</text><text x="572" y="543">38</text><text x="616" y="540">43</text><text x="668" y="537">48</text><text x="720" y="539">51</text><text x="276" y="582">10<tspan font-size="9" dy="4">7</tspan></text><text x="339" y="577">15</text><text x="383" y="586">21</text><text x="440" y="585">26</text><text x="507" y="594">28</text><text x="553" y="596">33</text><text x="609" y="576">41</text><text x="661" y="593">43</text><text x="730" y="590">47</text><text x="255" y="628">8<tspan font-size="9" dy="4">4</tspan></text><text x="313" y="637">11<tspan font-size="9" dy="4">9</tspan></text><text x="382" y="636">21</text><text x="447" y="629">26</text><text x="514" y="638">28</text><text x="548" y="620">31</text><text x="601" y="622">40</text><text x="679" y="637">43</text><text x="736" y="620">52</text><text x="276" y="685">10<tspan font-size="9" dy="4">8</tspan></text><text x="323" y="672">16</text><text x="389" y="668">18</text><text x="453" y="667">25</text><text x="511" y="685">32</text><text x="561" y="671">35</text><text x="603" y="676">38</text><text x="681" y="690">43</text><text x="728" y="672">50</text></g>
+<g transform="translate(665,128) rotate(-6)" fill="none" stroke="#a8206e" aria-hidden="true"><circle r="104" stroke-width="1.2"/><circle r="78" stroke-width="1"/><path d="M0.0 -86.0L0.0 -104.0M8.0 -91.6L9.1 -103.6M16.0 -90.6L18.1 -102.4M23.8 -88.9L26.9 -100.5M31.5 -86.5L35.6 -97.7M38.9 -83.4L44.0 -94.3M46.0 -79.7L52.0 -90.1M52.8 -75.4L59.7 -85.2M59.1 -70.5L66.8 -79.7M60.8 -60.8L73.5 -73.5M70.5 -59.1L79.7 -66.8M75.4 -52.8L85.2 -59.7M79.7 -46.0L90.1 -52.0M83.4 -38.9L94.3 -44.0M86.5 -31.5L97.7 -35.6M88.9 -23.8L100.5 -26.9M90.6 -16.0L102.4 -18.1M91.6 -8.0L103.6 -9.1M86.0 -0.0L104.0 -0.0M91.6 8.0L103.6 9.1M90.6 16.0L102.4 18.1M88.9 23.8L100.5 26.9M86.5 31.5L97.7 35.6M83.4 38.9L94.3 44.0M79.7 46.0L90.1 52.0M75.4 52.8L85.2 59.7M70.5 59.1L79.7 66.8M60.8 60.8L73.5 73.5M59.1 70.5L66.8 79.7M52.8 75.4L59.7 85.2M46.0 79.7L52.0 90.1M38.9 83.4L44.0 94.3M31.5 86.5L35.6 97.7M23.8 88.9L26.9 100.5M16.0 90.6L18.1 102.4M8.0 91.6L9.1 103.6M0.0 86.0L0.0 104.0M-8.0 91.6L-9.1 103.6M-16.0 90.6L-18.1 102.4M-23.8 88.9L-26.9 100.5M-31.5 86.5L-35.6 97.7M-38.9 83.4L-44.0 94.3M-46.0 79.7L-52.0 90.1M-52.8 75.4L-59.7 85.2M-59.1 70.5L-66.8 79.7M-60.8 60.8L-73.5 73.5M-70.5 59.1L-79.7 66.8M-75.4 52.8L-85.2 59.7M-79.7 46.0L-90.1 52.0M-83.4 38.9L-94.3 44.0M-86.5 31.5L-97.7 35.6M-88.9 23.8L-100.5 26.9M-90.6 16.0L-102.4 18.1M-91.6 8.0L-103.6 9.1M-86.0 0.0L-104.0 0.0M-91.6 -8.0L-103.6 -9.1M-90.6 -16.0L-102.4 -18.1M-88.9 -23.8L-100.5 -26.9M-86.5 -31.5L-97.7 -35.6M-83.4 -38.9L-94.3 -44.0M-79.7 -46.0L-90.1 -52.0M-75.4 -52.8L-85.2 -59.7M-70.5 -59.1L-79.7 -66.8M-60.8 -60.8L-73.5 -73.5M-59.1 -70.5L-66.8 -79.7M-52.8 -75.4L-59.7 -85.2M-46.0 -79.7L-52.0 -90.1M-38.9 -83.4L-44.0 -94.3M-31.5 -86.5L-35.6 -97.7M-23.8 -88.9L-26.9 -100.5M-16.0 -90.6L-18.1 -102.4M-8.0 -91.6L-9.1 -103.6" stroke-width="1.2"/><path d="M0.0 -64.0L0.0 -78.0M13.7 -68.7L15.2 -76.5M26.8 -64.7L29.8 -72.1M38.9 -58.2L43.3 -64.9M45.3 -45.3L55.2 -55.2M58.2 -38.9L64.9 -43.3M64.7 -26.8L72.1 -29.8M68.7 -13.7L76.5 -15.2M64.0 -0.0L78.0 -0.0M68.7 13.7L76.5 15.2M64.7 26.8L72.1 29.8M58.2 38.9L64.9 43.3M45.3 45.3L55.2 55.2M38.9 58.2L43.3 64.9M26.8 64.7L29.8 72.1M13.7 68.7L15.2 76.5M0.0 64.0L0.0 78.0M-13.7 68.7L-15.2 76.5M-26.8 64.7L-29.8 72.1M-38.9 58.2L-43.3 64.9M-45.3 45.3L-55.2 55.2M-58.2 38.9L-64.9 43.3M-64.7 26.8L-72.1 29.8M-68.7 13.7L-76.5 15.2M-64.0 0.0L-78.0 0.0M-68.7 -13.7L-76.5 -15.2M-64.7 -26.8L-72.1 -29.8M-58.2 -38.9L-64.9 -43.3M-45.3 -45.3L-55.2 -55.2M-38.9 -58.2L-43.3 -64.9M-26.8 -64.7L-29.8 -72.1M-13.7 -68.7L-15.2 -76.5"/><path d="M0 -122L9 -88H-9ZM0 -62L8 -8L62 0L8 8L0 62L-8 8L-62 0L-8 -8Z" fill="#a8206e" stroke="none"/></g>
+<path d="M820 40C710 70 600 130 470,190C470 260 640 260 640,330C640 405 500 405 500,480C500 600 330 560 221 640" fill="none" stroke="#a8206e" stroke-width="3" stroke-dasharray="14 9"/>
+<a class="pin" href="#mia" aria-label="MIA: Marine Inspection Assistant"><rect x="430" y="156" width="128" height="68" fill="transparent"/><circle class="ring" cx="470" cy="190" r="32" fill="#fff" stroke="#a8206e" stroke-width="3"/><clipPath id="c-mia"><circle cx="470" cy="190" r="26"/></clipPath><image href="/assets/icons/mia.png" x="443" y="163" width="54" height="54" clip-path="url(#c-mia)"/><text x="512" y="197">MIA</text></a>
+<a class="pin" href="#seavie" aria-label="SeaVie: Seafarer's Document Wallet"><rect x="600" y="296" width="164" height="68" fill="transparent"/><circle class="ring" cx="640" cy="330" r="32" fill="#fff" stroke="#a8206e" stroke-width="3"/><clipPath id="c-seavie"><circle cx="640" cy="330" r="26"/></clipPath><image href="/assets/icons/seavie.png" x="613" y="303" width="54" height="54" clip-path="url(#c-seavie)"/><text x="682" y="337">SeaVie</text></a>
+<a class="pin" href="#apex" aria-label="APEX Marine: Diesel engine fault diagnostics"><rect x="460" y="446" width="224" height="68" fill="transparent"/><circle class="ring" cx="500" cy="480" r="32" fill="#fff" stroke="#a8206e" stroke-width="3"/><clipPath id="c-apex"><circle cx="500" cy="480" r="26"/></clipPath><image href="/assets/icons/apex.png" x="473" y="453" width="54" height="54" clip-path="url(#c-apex)"/><text x="542" y="487">APEX Marine</text></a>
+<a class="pin dry" href="#yesolar" aria-label="YeSolar: Solar system calculator"><rect x="80" y="466" width="176" height="68" fill="transparent"/><circle class="ring" cx="120" cy="500" r="32" fill="#fff" stroke="#0d2a3a" stroke-width="3"/><clipPath id="c-yesolar"><circle cx="120" cy="500" r="26"/></clipPath><image href="/assets/icons/yesolar.png" x="93" y="473" width="54" height="54" clip-path="url(#c-yesolar)"/><text x="162" y="507">YeSolar</text></a>
+</svg></div>
+</div>
+<div id="products">
+<section class="band prod white" id="mia"><div class="in">
+  <div><p class="name"><img src="/assets/icons/mia.png" alt="" width="56" height="56"><b>MIA<span>Live</span></b></p>
+  <h2>Know what the inspector will ask</h2><p class="say1">MIA, the Marine Inspection Assistant, answers inspection questions with the regulation behind each answer. It covers PSC, SIRE 2.0, CDI, ISM, ISPS and USCG.</p>
+  <ul class="pts"><li>Ask by text, voice or photo</li><li>Read your checklists and procedures as PDF</li><li>Use your company's own safety management system</li></ul>
+  <p class="links"><a class="btn" href="https://apps.apple.com/us/app/mia-maritime-ai-inspector/id6769673083">App Store</a><a class="btn line" href="https://play.google.com/store/apps/details?id=com.dse.mia">Google Play</a><a class="txt" href="https://mia.dse.codes">About MIA</a></p></div>
+  <figure class="shot"><div class="phone"><div class="bar">MIA <span>PSC</span></div>
+<p class="ask">The PSC officer wants to see the emergency fire pump. What do I check first?</p>
+<div class="ans"><p>Start it from its own position and confirm two jets of water at the hydrants, with the main pumps stopped.</p><p>Have the last test record ready, and make sure the crew on duty can start it without help.</p><p class="ref">SOLAS II-2, Regulation 10</p></div>
+<div class="say">Ask about an inspection</div></div><figcaption>Example screen</figcaption></figure>
+</div></section>
+<section class="band prod shallow" id="seavie"><div class="in">
+  <div><p class="name"><img src="/assets/icons/seavie.png" alt="" width="56" height="56"><b>SeaVie<span>Live</span></b></p>
+  <h2>Every certificate in one pocket</h2><p class="say1">SeaVie, the Seafarer's Document Wallet, scans certificates, tracks their expiry dates and builds a CV from them.</p>
+  <ul class="pts"><li>Clean scans from a phone photo</li><li>Reminders before a document expires</li><li>Share documents or a CV by link or QR code</li></ul>
+  <p class="links"><a class="btn" href="https://apps.apple.com/ua/app/seavie/id6780505109">App Store</a><a class="btn line" href="https://play.google.com/store/apps/details?id=com.dse.seavie">Google Play</a><a class="txt" href="https://seavie.dse.codes">About SeaVie</a></p></div>
+  <figure class="shot"><div class="phone"><div class="bar">My documents <span>4</span></div>
+<ul class="docs"><li><b>STCW Basic Safety</b><i>14 months left</i></li><li class="due"><b>Medical certificate</b><i>22 days left</i></li><li><b>Seaman's book</b><i>6 months left</i></li><li><b>GMDSS GOC</b><i>31 months left</i></li></ul>
+<div class="wide">Share my CV</div></div><figcaption>Example screen</figcaption></figure>
+</div></section>
+<section class="band prod white" id="apex"><div class="in">
+  <div><p class="name"><img src="/assets/icons/apex.png" alt="" width="56" height="56"><b>APEX Marine<span>Demo available</span></b></p>
+  <h2>Read the trace, find the fault</h2><p class="say1">APEX Marine looks at a cylinder pressure diagram and estimates gas leakage and injector wear, with a confidence score for every result.</p>
+  <ul class="pts"><li>Works from a data file or a photo of the diagram</li><li>Made for chief and second engineers</li><li>Keeps working offline and syncs later</li></ul>
+  <p class="links"><a class="btn" href="https://apex.dse.codes">Try the demo</a></p></div>
+  <figure class="shot"><div class="screen"><div class="bar">Cylinder 3 <span>Pressure, bar</span></div>
+<svg viewBox="0 0 460 210" role="img" aria-label="Cylinder pressure rising to a peak and falling again"><g stroke="#d3e3ec"><path d="M0 50H460M0 100H460M0 150H460M115 0V200M230 0V200M345 0V200"/></g><path d="M0 188C90 186 150 172 190 128C212 102 222 40 240 24C256 12 268 40 282 78C304 134 350 172 460 184V200H0Z" fill="#cfe6f2"/><path d="M0 188C90 186 150 172 190 128C212 102 222 40 240 24C256 12 268 40 282 78C304 134 350 172 460 184" fill="none" stroke="#0d2a3a" stroke-width="3"/><path d="M240 24V200" stroke="#a8206e" stroke-width="2" stroke-dasharray="5 5"/></svg>
+<dl><div><dt>Cylinder leakage</dt><dd class="hot">8%, borderline</dd></div><div><dt>Injector</dt><dd>Normal</dd></div><div><dt>Confidence</dt><dd>76%</dd></div></dl></div><figcaption>Example screen</figcaption></figure>
+</div></section>
+<section class="band prod land" id="yesolar"><div class="in">
+  <div><p class="name"><img src="/assets/icons/yesolar.png" alt="" width="56" height="56"><b>YeSolar<span>Early access</span></b></p>
+  <h2>Point at a roof, get a solar system</h2><p class="say1">YeSolar measures a roof from satellite images, works out how many panels fit, and forecasts the energy they will make.</p>
+  <ul class="pts"><li>Measure new houses with the phone camera</li><li>Panel count, yearly output and payback time</li><li>Send the PDF report to local installers</li></ul>
+  <p class="links"><a class="btn" href="https://yesolar.dse.codes">Get early access</a></p></div>
+  <figure class="shot"><div class="screen"><svg viewBox="0 0 460 230" role="img" aria-label="House roof seen from above with solar panels"><rect width="460" height="230" fill="#b9cf9a"/><path d="M0 196C120 178 300 214 460 190V230H0Z" fill="#a3bd83"/><path d="M78 196L104 214H392L374 40H350Z" fill="#7f9a63"/><path d="M70 40H370V116H70Z" fill="#c9694a"/><path d="M70 116H370V196H70Z" fill="#a94f35"/><path d="M70 116H370" stroke="#8b3f2a" stroke-width="3"/><rect x="306" y="60" width="26" height="26" fill="#e9dcc8"/><g fill="#17384d" stroke="#6fa3bf" stroke-width="1.5"><rect x="88" y="124" width="27" height="30"/><rect x="118" y="124" width="27" height="30"/><rect x="148" y="124" width="27" height="30"/><rect x="178" y="124" width="27" height="30"/><rect x="208" y="124" width="27" height="30"/><rect x="238" y="124" width="27" height="30"/><rect x="268" y="124" width="27" height="30"/><rect x="298" y="124" width="27" height="30"/><rect x="328" y="124" width="27" height="30"/><rect x="88" y="158" width="27" height="30"/><rect x="118" y="158" width="27" height="30"/><rect x="148" y="158" width="27" height="30"/><rect x="178" y="158" width="27" height="30"/><rect x="208" y="158" width="27" height="30"/><rect x="238" y="158" width="27" height="30"/><rect x="268" y="158" width="27" height="30"/><rect x="298" y="158" width="27" height="30"/><rect x="328" y="158" width="27" height="30"/></g></svg>
+<dl><div><dt>Panels</dt><dd>18</dd></div><div><dt>Yearly output</dt><dd>9,840 kWh</dd></div><div><dt>Payback</dt><dd>about 6 years</dd></div></dl></div><figcaption>Example screen</figcaption></figure>
+</div></section>
+</div>
+<section class="band ink" id="services">
+  <div class="in">
+    <h2>We also build for companies</h2>
+    <p class="lead">The skills behind our own products are available for yours. Tell us about the job that still runs on paper, spreadsheets or somebody's memory.</p>
+    <div class="three">
+      <div><h3>Mobile and web apps</h3><p>From the first sketch to the App Store, Google Play or your own server, including apps that must work without internet.</p></div>
+      <div><h3>AI for documents and questions</h3><p>Reading scans and PDFs, and assistants that answer from your own procedures and show where the answer comes from.</p></div>
+      <div><h3>Data and diagnostics</h3><p>Turning machine readings into figures that people can act on: consumption, condition and early signs of a fault.</p></div>
     </div>
-    <!-- APEX Marine -->
-    <a href="https://apex.dse.codes" class="product-card card-mia">
-      <div class="product-icon">🔧</div>
-      <div class="product-name">APEX Marine <span class="status-badge status-soon">SOON</span> <span class="status-badge status-live">DEMO AVAILABLE</span></div>
-      <div class="product-tagline">AI Diesel Engine Fault Diagnostic System</div>
-      <ul class="product-features">
-        <li>Cylinder leakage detection (0/8/16%)</li>
-        <li>Injector wear diagnostics</li>
-        <li>Dual AI engine: CNN-LSTM + SVM</li>
-        <li>Photo/scan indicator diagram digitisation</li>
-        <li>Offline-capable with cloud sync</li>
-      </ul>
-      <span class="product-btn">Get info & demo →</span>
-    </a>
-
-    <!-- SeaVie -->
-    <a href="https://seavie.dse.codes" class="product-card card-mia">
-      <div class="product-icon">💼</div>
-      <div class="product-name">SeaVie<span class="status-badge status-live">LIVE</span></div>
-      <div class="product-tagline">Seafarer's Document Wallet</div>
-      <ul class="product-features">
-        <li>All your docs in one place</li>
-        <li>Quality scans with use of AI tools</li>
-        <li>Automated in-app CV generation</li>
-        <li>CV instant share in one click</li>
-        <li>Fleet integration capability</li>
-      </ul>
-      <span class="product-btn">Learn more →</span>
-    </a>
-
   </div>
-</div>
-
-<div class="product-section">
-  <div class="section-heading">
-    <h2>Renewable Energy</h2>
-    <div class="section-line"></div>
+</section>
+<section class="band white" id="about">
+  <div class="in two">
+    <div><h2>From the engine room to the app store</h2></div>
+    <div class="prose"><p>DSE was founded by a marine engineer who also writes software. Our products start from work we know first-hand: inspections, certificates, engine trouble and reports that are due at noon.</p><p>We are a small company based in Ukraine and work with customers worldwide. You talk directly to the people who build your software.</p></div>
   </div>
-  <div class="products">
-
-    <!-- YeSolar -->
-    <a href="https://yesolar.dse.codes" class="product-card card-solar">
-      <div class="product-icon">☀️</div>
-      <div class="product-name">YeSolar <span class="status-badge status-soon">SOON</span></div>
-      <div class="product-tagline">Solar System Calculator</div>
-      <ul class="product-features">
-        <li>Roof scan via satellite imagery</li>
-        <li>AR measurement for new buildings</li>
-        <li>Solar panel count & energy output</li>
-        <li>Installer marketplace & map</li>
-        <li>PDF reports for clients</li>
-      </ul>
-      <span class="product-btn">Coming soon →</span>
-    </a>
-
+</section>
+<section class="band shallow" id="contact">
+  <div class="in two">
+    <div><h2>Tell us what you need</h2><p class="lead">A few lines are enough: who will use it, and what takes too long today.</p></div>
+    <div class="mail"><p><span>Projects and sales</span><a href="mailto:info@dse.codes">info@dse.codes</a></p><p><span>Help with our apps</span><a href="mailto:support@dse.codes">support@dse.codes</a></p></div>
   </div>
-</div>
-
-<div class="about"> <h2>About DSE</h2> <p> DSE (Data Science Enterprise) builds AI-native software for maritime and industrial operations. </p> <p>Being founded by maritime expert, DSE combines deep frontline industry knowledge with expertise in software engineering, data science, and applied AI systems. </p> <p> We focus on high-impact operational domains where legacy tools and generic software fail to meet real-world requirements — particularly in inspection workflows, compliance, reporting, and decision support. </p> <p> Our mission is to digitize and optimize complex industrial processes using practical, reliable AI systems built on real operational experience. </p> <p style="margin-top: 20px;"> <a href="mailto:info@dse.codes" style="color: #38bdf8; text-decoration: none; font-weight: 600;"> info@dse.codes </a> </p> </div>
-
-<footer>
-  <div>
-   
-    <a href="mailto:info@dse.codes">Contact</a>
-  </div>
-  <p>© 2026 DSE — Data Science Enterprise. All rights reserved.</p>
-</footer>
-
+</section>
+</main>
+<footer><div class="in">
+  <div class="own"><b>DSE</b><br>Data Science Enterprise<br><a href="mailto:info@dse.codes">info@dse.codes</a></div>
+  <ul><b>Our products</b><li><a href="/#mia">MIA</a></li><li><a href="/#seavie">SeaVie</a></li><li><a href="/#apex">APEX Marine</a></li><li><a href="/#yesolar">YeSolar</a></li></ul>
+  <ul><b>Company</b><li><a href="/#services">Services</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li></ul>
+  <p class="legal">© 2026 DSE, Data Science Enterprise. All rights reserved. The chart on this page is a drawing and not for navigation.</p>
+</div></footer>
+<script src="/assets/site.js?v=my06v503"></script>
 </body>
 </html>

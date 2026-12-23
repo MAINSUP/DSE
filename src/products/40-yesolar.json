@@ -1,0 +1,5 @@
+{ "id": "yesolar", "name": "YeSolar", "group": "Renewable energy", "menu": "Solar system calculator", "status": "Early access", "water": "land", "mark": [120, 500],
+  "title": "Point at a roof, get a solar system",
+  "text": "YeSolar measures a roof from satellite images, works out how many panels fit, and forecasts the energy they will make.",
+  "points": ["Measure new houses with the phone camera", "Panel count, yearly output and payback time", "Send the PDF report to local installers"],
+  "links": [["Get early access", "https://yesolar.dse.codes"]] }

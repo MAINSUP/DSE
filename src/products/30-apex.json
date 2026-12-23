@@ -1,0 +1,5 @@
+{ "id": "apex", "name": "APEX Marine", "group": "Maritime", "menu": "Diesel engine fault diagnostics", "status": "Demo available", "water": "white", "mark": [500, 480],
+  "title": "Read the trace, find the fault",
+  "text": "APEX Marine looks at a cylinder pressure diagram and estimates gas leakage and injector wear, with a confidence score for every result.",
+  "points": ["Works from a data file or a photo of the diagram", "Made for chief and second engineers", "Keeps working offline and syncs later"],
+  "links": [["Try the demo", "https://apex.dse.codes"]] }
