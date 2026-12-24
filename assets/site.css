@@ -37,6 +37,7 @@ nav>a:hover,.drop>button:hover,.drop.on>button{background:var(--shallow)}nav>a.b
 .links{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:28px}.links .txt{display:inline-flex;align-items:center;min-height:48px;padding:0 8px;font-weight:650;text-underline-offset:4px}
 .shot{justify-self:center;width:100%}.shot figcaption{margin-top:14px;text-align:center;font-size:14px;color:var(--soft)}figure{margin:0}
 .phone{width:min(330px,100%);margin:auto;background:#fff;border:9px solid var(--ink);border-radius:40px;padding:20px 16px 18px;font-size:15px;line-height:1.45;box-shadow:0 26px 50px -18px #0d2a3a66}
+.pair{display:flex;justify-content:center;align-items:flex-start;gap:clamp(14px,2vw,26px)}.pair a{flex:0 1 270px;min-width:0;border:7px solid var(--ink);border-radius:34px;overflow:hidden;background:var(--ink);box-shadow:0 26px 50px -18px #0d2a3a66;transition:transform .15s}.pair a+a{margin-top:44px}.pair a:hover{transform:translateY(-4px)}.pair img{display:block;width:100%;height:auto}
 .bar{display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:750;padding-bottom:14px}.bar span{font-size:14px;font-weight:600;color:var(--soft)}
 .ask{background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px;padding:12px 14px;margin-left:34px}.ans{background:var(--shallow);border-radius:16px 16px 16px 4px;padding:12px 14px;margin:12px 20px 0 0}.ans p+p{margin-top:8px}.ref{font-weight:700;color:var(--mag)}.phone .say{margin-top:16px;border:1.5px solid var(--line);border-radius:22px;padding:10px 16px;color:var(--soft)}
 .docs li{padding:13px 0;border-top:1px solid var(--line)}.docs b,.docs i{display:block}.docs i{font-style:normal;color:var(--soft)}.docs .due i{color:var(--mag);font-weight:700}.wide{margin-top:14px;background:var(--ink);color:#fff;text-align:center;font-weight:650;border-radius:10px;padding:12px}
@@ -54,5 +55,6 @@ footer{background:var(--ink);color:#d5e4ec;padding:48px max(20px,4vw) 40px;font-
  .hero{grid-template-columns:minmax(0,1fr);min-height:0}.pitch{padding:44px 20px 36px}.sea{height:85vw}
  .prod .in,.two,.three{grid-template-columns:minmax(0,1fr)}.prod:nth-child(even) .shot{order:0}
 }
+@media(max-width:520px){.pair a{border-width:5px;border-radius:24px}.pair a+a{margin-top:28px}}
 @media(max-width:420px){.screen dl{grid-template-columns:minmax(0,1fr)}.screen dl div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

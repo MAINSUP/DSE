@@ -2,4 +2,5 @@
   "title": "Know what the inspector will ask",
   "text": "MIA, the Marine Inspection Assistant, answers inspection questions with the regulation behind each answer. It covers PSC, SIRE 2.0, CDI, ISM, ISPS and USCG.",
   "points": ["Ask by text, voice or photo", "Read your checklists and procedures as PDF", "Use your company's own safety management system"],
-  "links": [["App Store", "https://apps.apple.com/us/app/mia-maritime-ai-inspector/id6769673083"], ["Google Play", "https://play.google.com/store/apps/details?id=com.dse.mia"], ["About MIA", "https://mia.dse.codes"]] }
+  "links": [["App Store", "https://apps.apple.com/us/app/mia-maritime-ai-inspector/id6769673083"], ["Google Play", "https://play.google.com/store/apps/details?id=com.dse.mia"], ["About MIA", "https://mia.dse.codes"]],
+  "caption": "Select a screen to enlarge it" }

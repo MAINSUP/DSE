@@ -30,7 +30,7 @@ const products = P.map(p => `<section class="band prod ${p.water}" id="${p.id}">
   <h2>${esc(p.title)}</h2><p class="say1">${esc(p.text)}</p>
   <ul class="pts">${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
   <p class="links">${p.links.map(([t, u], i) => i < 2 && p.links.length > 1 || p.links.length === 1 ? `<a class="btn${i ? ' line' : ''}" href="${u}">${esc(t)}</a>` : `<a class="txt" href="${u}">${esc(t)}</a>`).join('')}</p></div>
-  <figure class="shot">${p.panel}<figcaption>Example screen</figcaption></figure>
+  <figure class="shot">${p.panel}<figcaption>${esc(p.caption || 'Example screen')}</figcaption></figure>
 </div></section>`).join('\n');
 
 /* ---- the chart in the hero ---- */
