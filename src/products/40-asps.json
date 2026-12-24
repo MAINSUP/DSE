@@ -1,0 +1,5 @@
+{ "id": "asps", "name": "ASPS", "group": "Maritime", "menu": "Advanced Ship Performance System", "status": "Demo on request", "water": "shallow", "mark": [335, 560],
+  "title": "Log once, report everywhere",
+  "text": "ASPS, the Advanced Ship Performance System, turns the noon readings into fuel figures, reports and plans. It runs on the ship's own computer without internet.",
+  "points": ["Consumption, ROB, slip and SFOC worked out for you", "Reports to the charterer filled from the log", "Voyage and bunkering plans, and every tank in 3D"],
+  "links": [["See the screens", "/asps/index.html"], ["Ask for a demo", "mailto:info@dse.codes?subject=ASPS%20demo"]] }
