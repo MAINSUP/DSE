@@ -1,4 +1,4 @@
-{ "id": "mia", "name": "MIA", "group": "Maritime", "menu": "Marine Inspection Assistant", "status": "Live", "water": "shallow", "mark": [640, 330],
+{ "id": "mia", "name": "MIA", "group": "Maritime", "menu": "Marine Inspection Assistant", "status": "Live", "water": "white", "mark": [500, 460],
   "title": "Know what the inspector will ask",
   "text": "MIA, the Marine Inspection Assistant, answers inspection questions with the regulation behind each answer. It covers PSC, SIRE 2.0, CDI, ISM, ISPS and USCG.",
   "points": ["Ask by text, voice or photo", "Read your checklists and procedures as PDF", "Use your company's own safety management system"],
